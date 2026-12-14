@@ -1,4 +1,6 @@
 import type { ReactNode } from 'react';
+import { NavLink } from 'react-router-dom';
+import { SiteHeader, navLinkClass, pillLinkClass } from './SiteHeader.tsx';
 
 export function AuthLayout({
   title,
@@ -12,20 +14,30 @@ export function AuthLayout({
   footer: ReactNode;
 }) {
   return (
-    <main className="flex min-h-full items-center justify-center bg-gradient-to-br from-indigo-50 via-white to-sky-50 px-4 py-12">
-      <div className="w-full max-w-md">
-        <div className="mb-8 text-center">
-          <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-indigo-600 text-xl font-bold text-white shadow-lg shadow-indigo-200">
-            A
+    <div className="bg-glow flex min-h-full flex-col">
+      <SiteHeader>
+        <NavLink to="/signin" className={navLinkClass}>
+          Sign in
+        </NavLink>
+        <NavLink to="/signup" className={pillLinkClass}>
+          Join
+        </NavLink>
+      </SiteHeader>
+
+      <main className="flex flex-1 items-center justify-center px-4 pb-16">
+        <div className="w-full max-w-md">
+          <div className="mb-8 text-center">
+            <h1 className="text-3xl font-light tracking-[0.25em] text-white uppercase drop-shadow-sm sm:text-4xl">
+              {title}
+            </h1>
+            <p className="mt-3 text-sm text-white/80">{subtitle}</p>
           </div>
-          <h1 className="text-2xl font-bold tracking-tight text-slate-900">{title}</h1>
-          <p className="mt-1 text-sm text-slate-500">{subtitle}</p>
+          <div className="rounded-3xl border border-white/25 bg-deep/25 p-8 shadow-2xl shadow-deep/30 backdrop-blur-xl">
+            {children}
+          </div>
+          <p className="mt-6 text-center text-sm text-white">{footer}</p>
         </div>
-        <div className="rounded-2xl border border-slate-200 bg-white p-8 shadow-xl shadow-slate-200/50">
-          {children}
-        </div>
-        <p className="mt-6 text-center text-sm text-slate-600">{footer}</p>
-      </div>
-    </main>
+      </main>
+    </div>
   );
 }

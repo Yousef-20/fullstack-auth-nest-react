@@ -3,7 +3,7 @@ export function FormAlert({ messages }: { messages: string[] }) {
   return (
     <div
       role="alert"
-      className="rounded-lg border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-700"
+      className="rounded-xl border border-rose-300/60 bg-rose-500/20 px-4 py-3 text-sm text-white"
     >
       {messages.length === 1 ? (
         messages[0]

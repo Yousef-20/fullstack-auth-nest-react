@@ -1,11 +1,36 @@
 @import 'tailwindcss';
 
 @theme {
-  --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-sans:
+    'Montserrat', 'Avenir Next', 'Century Gothic', 'Segoe UI', ui-sans-serif, system-ui, sans-serif;
+  --color-ink: #1b2a4a;
+  --color-ink-soft: #3d4f72;
+  --color-sky-glow: #c6ebf7;
+  --color-ocean: #2f63b4;
+  --color-deep: #183f86;
 }
 
 html,
 body,
 #root {
   height: 100%;
+}
+
+body {
+  @apply font-sans text-white antialiased;
+}
+
+/* Soft blue "glow" backdrop, centred on the page: a bright sky-blue core fading to deep
+   blue edges. The core is kept mid-tone so white text on top of it stays readable. */
+.bg-glow {
+  background-color: var(--color-deep);
+  background-image:
+    radial-gradient(
+      circle at 50% 50%,
+      rgb(120 196 236 / 0.9) 0%,
+      rgb(84 160 222 / 0.6) 22%,
+      transparent 55%
+    ),
+    radial-gradient(circle at 50% 50%, var(--color-ocean) 0%, var(--color-deep) 70%);
+  background-attachment: fixed;
 }

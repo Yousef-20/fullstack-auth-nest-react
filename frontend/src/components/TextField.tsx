@@ -18,7 +18,10 @@ export const TextField = forwardRef<HTMLInputElement, TextFieldProps>(function T
 
   return (
     <div className="space-y-1.5">
-      <label htmlFor={id} className="block text-sm font-medium text-slate-700">
+      <label
+        htmlFor={id}
+        className="block text-xs font-semibold tracking-[0.15em] text-white uppercase"
+      >
         {label}
       </label>
       <div className="relative">
@@ -27,10 +30,10 @@ export const TextField = forwardRef<HTMLInputElement, TextFieldProps>(function T
           id={id}
           aria-invalid={error ? true : undefined}
           aria-describedby={describedBy}
-          className={`block w-full rounded-lg border bg-white px-3.5 py-2.5 text-slate-900 shadow-sm outline-none transition placeholder:text-slate-400 focus:ring-4 ${
+          className={`block w-full rounded-xl border bg-white/80 px-4 py-2.5 text-ink shadow-sm outline-none transition placeholder:text-ink-soft/50 focus:bg-white focus:ring-4 ${
             error
-              ? 'border-rose-400 focus:border-rose-500 focus:ring-rose-100'
-              : 'border-slate-300 focus:border-indigo-500 focus:ring-indigo-100'
+              ? 'border-rose-300 focus:border-rose-300 focus:ring-rose-300/40'
+              : 'border-white/70 focus:border-white focus:ring-white/40'
           } ${trailing ? 'pr-16' : ''} ${className ?? ''}`}
           {...props}
         />
@@ -38,7 +41,7 @@ export const TextField = forwardRef<HTMLInputElement, TextFieldProps>(function T
       </div>
       {hint && <div id={hintId}>{hint}</div>}
       {error && (
-        <p id={errorId} className="text-sm text-rose-600">
+        <p id={errorId} className="text-sm font-medium text-rose-200">
           {error}
         </p>
       )}

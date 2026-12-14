@@ -27,7 +27,7 @@ export const PasswordField = forwardRef<HTMLInputElement, PasswordFieldProps>(
           return (
             <li
               key={rule.id}
-              className={`flex items-center gap-1.5 ${met ? 'text-emerald-600' : 'text-slate-500'}`}
+              className={`flex items-center gap-1.5 ${met ? 'text-emerald-200' : 'text-white/75'}`}
             >
               <span aria-hidden="true">{met ? '✓' : '○'}</span>
               {rule.label}
@@ -49,7 +49,7 @@ export const PasswordField = forwardRef<HTMLInputElement, PasswordFieldProps>(
           <button
             type="button"
             onClick={() => setVisible((v) => !v)}
-            className="rounded-md px-2 py-1 text-xs font-medium text-slate-500 hover:bg-slate-100 hover:text-slate-700"
+            className="rounded-full px-2.5 py-1 text-xs font-semibold text-ink-soft hover:bg-sky-glow/60 hover:text-ink"
             aria-label={visible ? 'Hide password' : 'Show password'}
           >
             {visible ? 'Hide' : 'Show'}

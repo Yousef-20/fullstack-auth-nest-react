@@ -39,7 +39,10 @@ export default function SignInPage() {
       footer={
         <>
           New here?{' '}
-          <Link to="/signup" className="font-semibold text-indigo-600 hover:text-indigo-500">
+          <Link
+            to="/signup"
+            className="font-semibold underline decoration-white/40 underline-offset-4 hover:decoration-white"
+          >
             Create an account
           </Link>
         </>
@@ -60,7 +63,7 @@ export default function SignInPage() {
           error={errors.password?.message}
           {...register('password')}
         />
-        <Button type="submit" loading={isSubmitting}>
+        <Button type="submit" loading={isSubmitting} className="w-full">
           Sign in
         </Button>
       </form>
