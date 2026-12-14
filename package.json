@@ -1,0 +1,19 @@
+{
+  "name": "auth-program",
+  "private": true,
+  "description": "Sign up / sign in module — NestJS + MongoDB API and React + TypeScript client",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "install:all": "npm ci --prefix backend && npm ci --prefix frontend",
+    "dev": "concurrently -n api,web -c blue,magenta \"npm run start:dev --prefix backend\" \"npm run dev --prefix frontend\"",
+    "build": "npm run build --prefix backend && npm run build --prefix frontend",
+    "lint": "npm run lint --prefix backend && npm run lint --prefix frontend",
+    "typecheck": "npm run typecheck --prefix backend && npm run typecheck --prefix frontend",
+    "test": "npm test --prefix backend && npm test --prefix frontend",
+    "test:e2e": "npm run test:e2e --prefix backend",
+    "format": "prettier --write ."
+  },
+  "devDependencies": {}
+}
